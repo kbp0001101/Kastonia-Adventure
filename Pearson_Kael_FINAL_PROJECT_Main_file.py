@@ -1,0 +1,88 @@
+# PROGRAMMER: KAEL PEARSON
+# DATE WRITTEN: 12/3/2026
+# PROGRAM NAME: COP 1000 FINAL PROJECT INTERACTIVE GAME
+# PURPOSE: TO SHOW PROFICIENCY IN ALL SKILLS ACQUIRED DURING THE COURSE
+
+# START PROGRAM
+
+# Imports all files to run the game
+import Pearson_Kael_FINAL_PROJECT_World_file as game_world
+import Pearson_Kael_FINAL_PROJECT_Player_file as game_player
+import Pearson_Kael_FINAL_PROJECT_Movement_file as movement
+import Pearson_Kael_FINAL_PROJECT_Inventory_file as inventory
+import Pearson_Kael_FINAL_PROJECT_Items_file as items
+
+
+# Start of main function
+def main():
+
+    # Displays the welcome/beginning screen
+    print("Welcome to the world of Kastonia!")
+    print("In this world only the bravest heroes survive.")
+    print("Good luck!\n")
+
+    # Create the world and the player
+    world = game_world.create_world()
+    player = game_player.create_player()
+
+    # Tells the player where they are
+    movement.look(player, world)
+
+    # This while loop runs the whole game
+    # Beginning of while loop
+    while True:
+
+        # Takes the input from the player
+        command = input("\n> ").lower()
+
+        if "into" in command or "through" in command or "enter" in command:
+            command = "go in"
+
+        # Checks it with every valid action in the game
+        if "quit" in command:
+            print("Thanks for playing Kastonia!")
+            break
+
+        elif "look" in command:
+            movement.look(player, world)
+
+        elif "north" in command:
+            movement.move(player, world, "north")
+
+        elif "south" in command:
+            movement.move(player, world, "south")
+
+        elif "east" in command:
+            movement.move(player, world, "east")
+
+        elif "west" in command:
+            movement.move(player, world, "west")
+            
+        elif "go in" in command:
+            movement.move(player, world, "go in")
+
+        elif "take" in command:
+            inventory.take_item(player, world)
+
+        elif "inventory" in command:
+            inventory.show_inventory(player)
+
+        elif "check" in command:
+            movement.check_room(player, world, inventory)
+
+        elif "health" in command:
+            print(f"Health: {player['health']}")
+
+        # if its not a valid action the following message appears
+        else:
+            print(f"I don't know how to {command}, maybe try something a little less absurd.")
+
+        # End elif statement
+    # End while loop
+# End main funciton
+
+# Call main function
+main()
+
+# END PROGRAM
+
