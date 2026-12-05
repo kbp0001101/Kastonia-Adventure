@@ -17,23 +17,34 @@ def create_world():
             "east": "mountain",
             "go in": "inside_barn"
         },
+        "inside_barn": {
+                "description": "You are standing inside the surprisingly light "
+                "barn. To the right there is a pile of wood, and to the left is half a ladder leading "
+                "up to a hayloft.",
+                "up": "hayloft",
+                "out": "barn",
+                "item": "rusty sword",
+                "check": {
+                        "gold": 3,
+                        "message":"You found rusty nails, and a dead cockroach"
+                    }
+                },
+        "hayloft": {
+            "description": "It's suprisingly light up here, probably owing  to the large hole in the roof. Their "
+            "is not that much hay up here but there is something shiny glinting in the sunlight on "
+            "the other side.",
+            "down": "inside_barn",
+            "item": "knife",
+            "check": {
+                "gold": 1
+            }
+
+        },
 
         "mountain": {
             "description": "You are at the foot of a large mountain.",
             "west": "field"
-        },
-
-        "inside_barn": {
-            "description": "You are standing inside the surprisingly light "
-            "barn. To the right there is a pile of wood, and to the left is half a ladder leading "
-            "up to a hayloft.",
-            "up": "hayloft",
-            "item": "rusty sword",
-            "check": {
-                "gold": 3,
-                "message":"You found 3 pieces of gold, rusty nails, and a dead cockroach"
-                }
-            }
+        }
 
     }
     return rooms

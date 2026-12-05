@@ -28,6 +28,17 @@ def main():
     # Tells the player where they are
     movement.look(player, world)
 
+    # Creates a list with all the available directions to move
+    directions = (
+        "north",
+        "south",
+        "east",
+        "west",
+        "up",
+        "down",
+        "go in"
+    )
+
     # This while loop runs the whole game
     # Beginning of while loop
     while True:
@@ -38,28 +49,21 @@ def main():
         if "into" in command or "through" in command or "enter" in command:
             command = "go in"
 
-        # Checks it with every valid action in the game
         if "quit" in command:
             print("Thanks for playing Kastonia!")
             break
 
+        elif any(direction in command for direction in directions):
+
+            # Checks every direction in list of directions
+            for direction in directions:
+
+                if direction in command:
+                    movement.move(player, world, direction)
+                    break
+
         elif "look" in command:
             movement.look(player, world)
-
-        elif "north" in command:
-            movement.move(player, world, "north")
-
-        elif "south" in command:
-            movement.move(player, world, "south")
-
-        elif "east" in command:
-            movement.move(player, world, "east")
-
-        elif "west" in command:
-            movement.move(player, world, "west")
-            
-        elif "go in" in command:
-            movement.move(player, world, "go in")
 
         elif "take" in command:
             inventory.take_item(player, world)
