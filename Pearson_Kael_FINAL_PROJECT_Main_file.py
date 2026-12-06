@@ -79,7 +79,7 @@ def main():
 
         # if its not a valid action the following message appears
         else:
-            print(f"I don't know how to {command}, maybe try something a little less absurd.")
+            print(f"I don't know how to {command}, maybe try taking something, checking something, or specifying a direction.")
 
         # End elif statement
     # End while loop
