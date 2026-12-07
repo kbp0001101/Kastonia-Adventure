@@ -1,8 +1,11 @@
 def create_items():
 
     items = {
-        "stick": {
+        "fist": {
             "damage": 2
+        },
+        "stick": {
+            "damage": 3
         },
 
         "rusty sword": {

@@ -12,10 +12,13 @@ def create_world():
 
         "barn": {
             "description": "You are standing in front of a large abandoned "
-            "barn. The roof of the barn is caving in and the door is missing.",
+            "barn. The roof of the barn is caving in and the door is missing. "
+            "There is a goblin walking around",
             "south": "field",
             "east": "mountain",
-            "go in": "inside_barn"
+            "go in": "inside_barn",
+            "enemy": "goblin",
+            #"attack": "You attack the {enemy}"
         },
         "inside_barn": {
                 "description": "You are standing inside the surprisingly light "
