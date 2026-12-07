@@ -36,7 +36,8 @@ def create_world():
             "down": "inside_barn",
             "item": "knife",
             "check": {
-                "gold": 1
+                "gold": 1,
+                "message": "You found some old hay"
             }
 
         },
