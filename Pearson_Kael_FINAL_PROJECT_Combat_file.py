@@ -2,6 +2,7 @@
 def initiate_combat(player, enemy, item):
 
     import Pearson_Kael_FINAL_PROJECT_Enemies_file as enemies
+    import random
 
     target_enemy = enemies[enemy]
 
@@ -25,16 +26,26 @@ def initiate_combat(player, enemy, item):
 
     while not player["health"] = 0 or not target_enemy["health"] = 0:
         
+        
         print(f"You do {player_dmg} damage to {target_enemy} \n")
 
         enemy_hp -= player_dmg
-
+        direction = ["right", "left"]
+        enemy_atk_direction = random.choice(direction)
+        
         try:
             direction = input("The {target_enemy} is attacking! \n Quick choose a direction to dodge! \n right, left")
             if direction not "right" or direction not "left":
                 raise ValueError("Please choose a valid direction to dodge")
         except ValueError:
             print("Please choose a valid direction to dodge")
+
+        if direction == enemy_atk_direction:
+            print(f"You dodged the {target_enemy}'s attack!")
+        else:
+            print(f"You got hit by the {target_enemy} for {enemy_dmg} damage!")
+            player_hp -= enemy_dmg
+        
             
 
     print(f"You attack the {target_enemy} with the {attack_item}")
