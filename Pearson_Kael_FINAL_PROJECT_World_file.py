@@ -44,7 +44,9 @@ def create_world():
 
         "mountain": {
             "description": "You are at the foot of a large mountain.",
-            "west": "field"
+            "west": "field",
+            "north": "barn",
+            "east": "bottom_mountain",
         }
 
     }
