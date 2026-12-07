@@ -11,7 +11,6 @@ import Pearson_Kael_FINAL_PROJECT_Player_file as game_player
 import Pearson_Kael_FINAL_PROJECT_Movement_file as movement
 import Pearson_Kael_FINAL_PROJECT_Inventory_file as inventory
 import Pearson_Kael_FINAL_PROJECT_Items_file as items
-import Pearson_Kael_FINAL_PROJECT_Enemies_file as enemy
 import Pearson_Kael_FINAL_PROJECT_Combat_file as combat
 
 
@@ -26,7 +25,6 @@ def main():
     # Create the world, player, and enemies
     world = game_world.create_world()
     player = game_player.create_player()
-
 
     # Tells the player where they are
     movement.look(player, world)
