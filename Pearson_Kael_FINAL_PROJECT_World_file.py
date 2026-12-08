@@ -12,8 +12,7 @@ def create_world():
 
         "barn": {
             "description": "You are standing in front of a large abandoned "
-            "barn. The roof of the barn is caving in and the door is missing. "
-            "There is a goblin walking around",
+            "barn. The roof of the barn is caving in and the door is missing.",
             "south": "field",
             "east": "mountain",
             "go in": "inside_barn",
@@ -30,7 +29,7 @@ def create_world():
                         "gold": 3,
                         "message":"You found rusty nails, and a dead cockroach"
                     }
-                },
+        },
         "hayloft": {
             "description": "It's suprisingly light up here, probably owing  to the large hole in the roof. Their "
             "is not that much hay up here but there is something shiny glinting in the sunlight on "

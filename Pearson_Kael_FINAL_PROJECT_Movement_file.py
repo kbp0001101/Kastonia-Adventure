@@ -7,8 +7,9 @@ def look(player, world):
     display.type_text("\n" + world[room]["description"])
 
     if "item" in world[room]:
-        display.type_text(f"You see a {world[room]['item']}.")
-
+        display.type_text(f"You see a {world[room]["item"]}.")
+    if "enemy" in world[room]:
+        display.type_text(f"You see a {world[room]["enemy"]}.")
 
 def move(player, world, direction):
 
