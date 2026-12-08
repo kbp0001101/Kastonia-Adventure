@@ -77,7 +77,7 @@ def main():
                 else:
                     world[player["location"]]["item"] = outcome
                     movement.look(player,world)
-                    del world[player["location"]]["enemy"]
+                    del world[room]["enemy"]
             else:
                 display.type_text("There is nothing worthwhile to attack in this room")
         

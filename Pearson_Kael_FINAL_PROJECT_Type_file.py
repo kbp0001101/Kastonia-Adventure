@@ -1,6 +1,6 @@
 import time
 
-def type_text(text, speed=0.045):
+def type_text(text, speed=0.03):
 
     for character in text:
 
