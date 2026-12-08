@@ -32,12 +32,12 @@ def initiate_combat(player, world_enemy, item):
         
         display.type_text(f"You attack the {enemy_name} with the {attack_item}\n")
         display.type_text(f"You do {player_dmg} damage to {enemy_name} \n")
-        enemy_hp -= player_dmg
+        enemy_hp = max(0, enemy_hp-player_dmg)
 
         display.type_text(f"The {enemy_name} now has {enemy_hp} health\n\n")
         if enemy_hp <= 0:
-            display.type_text("You defeated the goblin!")
-            display.type_text(f"The goblin dropped {loot}!")
+            display.type_text(f"You defeated the {enemy_name}!")
+            display.type_text(f"The {enemy_name} dropped {loot}!")
             return loot
 
         direction_choices = ["right", "left", "up", "down"]
@@ -59,7 +59,7 @@ def initiate_combat(player, world_enemy, item):
             display.type_text(f"You dodged the {enemy_name}'s attack!\n")
         else:
             display.type_text(f"You got hit by the {enemy_name} for {enemy_dmg} damage!\n")
-            player_hp -= enemy_dmg
+            player_hp = max(0, player_hp - enemy_dmg)
             display.type_text(f"You now have {player_hp} health.\n")
 
         if player_hp <= 0:
