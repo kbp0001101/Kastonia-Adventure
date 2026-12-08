@@ -102,7 +102,7 @@ def main():
         # if its not a valid action the following message appears
         else:
             display.type_text(f"I don't know how to {command}, maybe try taking something, checking something, attacking something or specifying a cardinal direction.")
-    
+
         # End elif statement
     # End while loop
 # End main funciton
