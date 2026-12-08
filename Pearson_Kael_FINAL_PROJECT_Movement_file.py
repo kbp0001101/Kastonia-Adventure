@@ -1,11 +1,13 @@
+import Pearson_Kael_FINAL_PROJECT_Type_file as display
+
 def look(player, world):
 
     room = player["location"]
 
-    print("\n" + world[room]["description"])
+    display.type_text("\n" + world[room]["description"])
 
     if "item" in world[room]:
-        print(f"You see a {world[room]['item']}.")
+        display.type_text(f"You see a {world[room]['item']}.")
 
 
 def move(player, world, direction):
@@ -19,17 +21,17 @@ def move(player, world, direction):
         look(player, world)
 
     else:
-        print("You will die if you go that way, I wouldn't recommend that path")
+        display.type_text("You will die if you go that way, I wouldn't recommend that path")
 
 def check_room(player, world, inventory):
     room = player["location"]
 
     if "check" in world[room]:
 
-        print(world[room]["check"]["message"])
+        display.type_text(world[room]["check"]["message"])
 
         if "gold" in world[room]["check"]:
             inventory.take_gold(player, world)
         
     else:
-        print("You don't find anything interesting")
+        display.type_text("You don't find anything interesting")

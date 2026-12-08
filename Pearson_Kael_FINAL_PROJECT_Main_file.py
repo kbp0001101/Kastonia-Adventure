@@ -12,15 +12,16 @@ import Pearson_Kael_FINAL_PROJECT_Movement_file as movement
 import Pearson_Kael_FINAL_PROJECT_Inventory_file as inventory
 import Pearson_Kael_FINAL_PROJECT_Items_file as item_list
 import Pearson_Kael_FINAL_PROJECT_Combat_file as combat
+import Pearson_Kael_FINAL_PROJECT_Type_file as display
 
 
 # Start of main function
 def main():
 
     # Displays the welcome/beginning screen
-    print("Welcome to the world of Kastonia!")
-    print("In this world only the bravest heroes survive.")
-    print("Good luck!\n")
+    display.type_text("Welcome to the world of Kastonia!")
+    display.type_text("In this world only the bravest heroes survive.")
+    display.type_text("Good luck!\n")
 
     # Create the world, player, and enemies
     world = game_world.create_world()
@@ -52,7 +53,7 @@ def main():
             command = "go in"
 
         if "quit" in command:
-            print("Thanks for playing Kastonia!")
+            display.type_text("Thanks for playing Kastonia!")
             break
 
         elif any(direction in command for direction in directions):
@@ -71,14 +72,14 @@ def main():
                 enemy_attacked = world[room]["enemy"]
                 outcome = combat.initiate_combat(player, enemy_attacked, items)
                 if outcome == "Dead":
-                    print("Thank you for playing Kastonia!")
+                    display.type_text("Thank you for playing Kastonia!")
                     break
                 else:
                     world[player["location"]]["item"] = outcome
                     movement.look(player,world)
                     del world[player["location"]]["enemy"]
             else:
-                print("There is nothing worthwhile to attack in this room")
+                display.type_text("There is nothing worthwhile to attack in this room")
         
         elif "look" in command:
             movement.look(player, world)
@@ -93,11 +94,11 @@ def main():
             movement.check_room(player, world, inventory)
 
         elif "health" in command:
-            print(f"Health: {player['health']}")
+            display.type_text(f"Health: {player['health']}")
 
         # if its not a valid action the following message appears
         else:
-            print(f"I don't know how to {command}, maybe try taking something, checking something, attacking something or specifying a cardinal direction.")
+            display.type_text(f"I don't know how to {command}, maybe try taking something, checking something, attacking something or specifying a cardinal direction.")
     
         # End elif statement
     # End while loop
