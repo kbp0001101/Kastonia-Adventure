@@ -47,7 +47,20 @@ def create_world():
             "description": "You are at the foot of a large mountain.",
             "west": "field",
             "north": "barn",
-            "east": "bottom_mountain",
+            "east": "bottom_mountain"
+        },
+
+        "bottom_mountain": {
+            "description": "To the east you see a path winding up the mountian. To the north you can see the faint outline of the barn.",
+            "west": "mountian",
+            "north": "barn",
+            "east" or "climb": "mountian_path"
+        },
+
+        "mountian_path": {
+            "description": "You are on a path leading up the mountian. Further up you think you can see a cave.",
+            "climb": "first_cave",
+            "west": "bottom_mountian"
         }
 
     }
