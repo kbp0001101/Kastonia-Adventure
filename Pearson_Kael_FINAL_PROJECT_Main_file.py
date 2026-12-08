@@ -104,7 +104,7 @@ def main():
             display.type_text(f"I don't know how to {command}, maybe try taking something, checking something, attacking something or specifying a cardinal direction.")
 
         if answer == "Y" or answer == "y":
-            display.type_text("You Died", 0.1)
+            display.type_text("You Died", 0.3)
             break
         elif answer == "N" or answer == "n":
             movement.look(player, world)

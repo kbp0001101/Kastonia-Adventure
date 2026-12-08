@@ -14,7 +14,8 @@ def look(player, world):
 def move(player, world, direction):
 
     room = player["location"]
-
+    answer = ""
+    
     if direction in world[room]:
 
         player["location"] = world[room][direction]
@@ -24,7 +25,6 @@ def move(player, world, direction):
     else:
         display.type_text("You will die if you keep going that way. Are you sure you want to continue? Y/N")
         answer = input ("> ")
-    if answer 
     return answer
     
 def check_room(player, world, inventory):
