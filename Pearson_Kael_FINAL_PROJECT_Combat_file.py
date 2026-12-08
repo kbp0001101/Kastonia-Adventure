@@ -60,8 +60,9 @@ def initiate_combat(player, world_enemy, item):
             display.type_text(f"You now have {player_hp} health.\n")
 
         if player_hp <= 0:
-            display.type_text("You Died", 0.01)
-            return "Dead"
+            display.type_text("You Died", 0.1)
+            answer = "Dead"
+            return answer
 
         
 

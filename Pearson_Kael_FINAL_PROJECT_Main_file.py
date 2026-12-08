@@ -65,7 +65,7 @@ def main():
             for direction in directions:
 
                 if direction in command:
-                    movement.move(player, world, direction)
+                    answer = movement.move(player, world, direction)
                     break
 
         elif "attack" in command:
@@ -103,6 +103,11 @@ def main():
         else:
             display.type_text(f"I don't know how to {command}, maybe try taking something, checking something, attacking something or specifying a cardinal direction.")
 
+        if answer == "Y" or answer == "y":
+            display.type_text("You Died", 0.1)
+            break
+        elif answer == "N" or answer == "n":
+            movement.look(player, world)
         # End elif statement
     # End while loop
 # End main funciton
