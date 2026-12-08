@@ -37,9 +37,10 @@ def main():
         "south",
         "east",
         "west",
-        "up",
+        "climb",
         "down",
-        "go in"
+        "go in",
+        "out"
     )
 
     # This while loop runs the whole game
@@ -51,6 +52,8 @@ def main():
 
         if "into" in command or "through" in command or "enter" in command:
             command = "go in"
+        if "walk out" in command or "go out" in command:
+            command = "out"
 
         if "quit" in command:
             display.type_text("Thanks for playing Kastonia!")

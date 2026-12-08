@@ -22,7 +22,7 @@ def move(player, world, direction):
         look(player, world)
 
     else:
-        display.type_text("You will die if you go that way, I wouldn't recommend that path")
+        display.type_text("You cannot go that way")
 
 def check_room(player, world, inventory):
     room = player["location"]

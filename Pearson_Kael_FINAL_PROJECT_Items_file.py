@@ -9,7 +9,7 @@ def create_items():
         },
 
         "rusty knife": {
-            "damage": 5
+            "damage": 4
         },
 
         "rusty sword": {
@@ -17,11 +17,11 @@ def create_items():
         },
 
         "knife": {
-            "damage": 8
+            "damage": 5
         },
 
         "iron sword": {
-            "damage": 10
+            "damage": 8
         },
 
         "warhammer":{
