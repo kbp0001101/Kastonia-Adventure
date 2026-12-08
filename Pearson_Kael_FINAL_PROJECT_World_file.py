@@ -20,9 +20,9 @@ def create_world():
         },
         "inside_barn": {
                 "description": "You are standing inside the surprisingly light "
-                "barn. To the right there is a pile of wood, and to the left is half a ladder leading "
+                "barn. To the right there is a pile of wood, and to the left is a ladder leading "
                 "up to a hayloft.",
-                "up": "hayloft",
+                "climb": "hayloft",
                 "out": "barn",
                 "item": "rusty sword",
                 "check": {

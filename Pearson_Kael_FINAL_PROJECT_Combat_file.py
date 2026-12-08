@@ -20,10 +20,10 @@ def initiate_combat(player, world_enemy, item):
         display.type_text(f"What item do you want to hit the {enemy_name} with?\n")
         attack_item = input("> ")
 
-        if attack_item in player["inventory"]:
-            break
-        else:
+        if attack_item not in player["inventory"]:
             display.type_text("You don't have this item, please pick an item in your inventory\n")
+        else:
+            break
 
     player_dmg = item[attack_item]["damage"]
     enemy_dmg = target_enemy["damage"]
