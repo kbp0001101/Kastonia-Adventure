@@ -35,7 +35,6 @@ def create_world():
             "is not that much hay up here but there is something shiny glinting in the sunlight on "
             "the other side.",
             "down": "inside_barn",
-            "item": "knife",
             "check": {
                 "gold": 1,
                 "message": "You found some old hay"

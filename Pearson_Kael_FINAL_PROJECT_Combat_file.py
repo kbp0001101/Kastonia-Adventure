@@ -43,17 +43,14 @@ def initiate_combat(player, world_enemy, item):
         direction_choices = ["right", "left", "up", "down"]
         enemy_atk_direction = random.choice(direction_choices)
         
-        try:
-            display.type_text("Directions:\n")
-            display.type_text("\n".join(direction_choices))
+        display.type_text("Directions:\n")
+        display.type_text("\n".join(direction_choices))
 
-            display.type_text(f"\nThe {enemy_name} is attacking! \n Quick choose a direction to dodge! \n")
-            direction = input("> ")
+        display.type_text(f"\nThe {enemy_name} is attacking! \n Quick choose a direction to dodge! \n")
+        direction = input("> ")
 
-            if direction not in direction_choices:
-                raise ValueError("Please choose a valid direction to dodge\n")
-        except ValueError:
-            display.type_text("Please choose a valid direction to dodge\n")
+        if direction not in direction_choices:
+            display.type_text("You didn't dodge in time.\n")
 
         if direction == enemy_atk_direction:
             display.type_text(f"You dodged the {enemy_name}'s attack!\n")
