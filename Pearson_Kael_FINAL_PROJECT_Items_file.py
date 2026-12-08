@@ -8,12 +8,16 @@ def create_items():
             "damage": 3
         },
 
+        "rusty knife": {
+            "damage": 5
+        },
+
         "rusty sword": {
             "damage": 6
         },
 
         "knife": {
-            "damage": 5
+            "damage": 8
         },
 
         "iron sword": {
