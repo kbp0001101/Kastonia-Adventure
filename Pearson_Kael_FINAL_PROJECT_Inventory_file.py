@@ -1,3 +1,5 @@
+import Pearson_Kael_FINAL_PROJECT_Type_file as display
+
 def take_item(player, world):
 
     room = player["location"]
@@ -12,25 +14,25 @@ def take_item(player, world):
 
             del world[room]["item"]
 
-            print(f"{item} added to inventory.")
+            display.type_text(f"{item} added to inventory.")
 
         else:
-            print("Inventory full.")
+            display.type_text("Inventory full.")
 
     else:
-        print("There is nothing here to take.")
+        display.type_text("There is nothing here to take.")
 
 
 def show_inventory(player):
 
     if len(player["inventory"]) == 0:
-        print("Your inventory is empty.")
+        display.type_text("Your inventory is empty.")
 
     else:
-        print("Inventory:")
+        display.type_text("Inventory:")
 
         for item in player["inventory"]:
-            print("-", item)
+            display.type_text("-", item)
 
 def take_gold(player, world):
 
@@ -40,8 +42,8 @@ def take_gold(player, world):
 
     player["gold"] += gold
 
-    print(f"You gained {gold} gold.")
-    print(f"You now have {player['gold']} gold.")
+    display.type_text(f"You gained {gold} gold.")
+    display.type_text(f"You now have {player['gold']} gold.")
 
     del world[room]["check"]["gold"]
     
