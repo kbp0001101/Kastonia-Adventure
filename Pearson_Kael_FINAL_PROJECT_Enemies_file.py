@@ -3,19 +3,22 @@ def create_enemies():
         "goblin": {
             "damage": 5,
             "health": 15,
-            "drop": "rusty knife"
+            "drop": "rusty knife",
+            "heal": "2"
         },
 
         "gronk": {
             "damage": 10,
             "health": 50,
-            "drop": "iron sword"
+            "drop": "iron sword",
+            "heal": 15
         },
 
         "monopod": {
             "damage": 8,
             "health": 25,
-            "drop": "rusty sword"
+            "drop": "rusty sword",
+            "heal": 5
         }
     }
     return enemies

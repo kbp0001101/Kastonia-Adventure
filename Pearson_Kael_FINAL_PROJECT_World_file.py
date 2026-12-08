@@ -46,14 +46,23 @@ def create_world():
             "description": "You are at the foot of a large mountain. To the east you see a path winding up the mountian. To the north you can see the faint outline of the barn.",
             "west": "field",
             "north": "barn",
-            "east" or "climb": "mountian_path"
+            "east": "mountian_path"
         },
 
         "mountian_path": {
             "description": "You are on a path leading up the mountian. Looking east up the trail, you think you can see a cave.",
-            "climb" or "east": "first_cave",
+            "east": "first_cave",
             "west": "bottom_mountian",
             "enemy": "monopod"
+        },
+
+        "first_cave": {
+            "description": "Turns out it was not a cave, there is a small alcove here. Near the back you think you see something moving. "
+            "There's a sign that says, 'WATCH OUT \n There Are Monsters Ahead'",
+            "west":"mountian_path",
+            "east":"second_cave",
+            "enemy": "gronk",
+            "heal": 50
         }
 
     }

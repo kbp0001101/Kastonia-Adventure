@@ -9,9 +9,10 @@ def initiate_combat(player, world_enemy, item):
     enemy_data = enemies.create_enemies()
     target_enemy = enemy_data[enemy_name]
 
-    player_hp = player["health"]
+    player_hp = int(player["health"])
     enemy_hp = target_enemy["health"]
     loot = target_enemy["drop"]
+    to_heal = target_enemy["heal"]
 
     display.type_text("\n".join(player["inventory"]))
     
@@ -60,9 +61,10 @@ def initiate_combat(player, world_enemy, item):
             display.type_text(f"You now have {player_hp} health.\n")
 
         if player_hp <= 0:
-            display.type_text("You Died", 0.3)
+            display.type_text("You Died", 0.2)
             answer = "Dead"
             return answer
-
         
-
+        if player_hp != 100:
+            player_hp = min(player_hp + to_heal, 100)
+            display.type_text(f"You healed {to_heal} health!")

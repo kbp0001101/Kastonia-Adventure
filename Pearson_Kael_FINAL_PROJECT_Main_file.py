@@ -49,6 +49,7 @@ def main():
 
         # Takes the input from the player
         command = input("\n> ").lower()
+        is_dead = ""
 
         if "into" in command or "through" in command or "enter" in command:
             command = "go in"
@@ -65,7 +66,7 @@ def main():
             for direction in directions:
 
                 if direction in command:
-                    answer = movement.move(player, world, direction)
+                    is_dead = movement.move(player, world, direction)
                     break
 
         elif "attack" in command:
@@ -103,10 +104,10 @@ def main():
         else:
             display.type_text(f"I don't know how to {command}, maybe try taking something, checking something, attacking something or specifying a cardinal direction.")
 
-        if answer == "Y" or answer == "y":
-            display.type_text("You Died", 0.3)
+        if is_dead == "Y" or is_dead == "y":
+            display.type_text("You Died", 0.2)
             break
-        elif answer == "N" or answer == "n":
+        elif is_dead == "N" or is_dead == "n":
             movement.look(player, world)
         # End elif statement
     # End while loop
