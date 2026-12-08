@@ -18,7 +18,6 @@ def create_world():
             "east": "mountain",
             "go in": "inside_barn",
             "enemy": "goblin",
-            #"attack": "You attack the {enemy}"
         },
         "inside_barn": {
                 "description": "You are standing inside the surprisingly light "

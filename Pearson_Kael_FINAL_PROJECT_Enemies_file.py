@@ -12,3 +12,4 @@ def create_enemies():
             "drop": "sword"
         }
     }
+    return enemies

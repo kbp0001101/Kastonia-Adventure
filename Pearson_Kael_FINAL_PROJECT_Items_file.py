@@ -24,3 +24,4 @@ def create_items():
             "damage": 15
         }
     }
+    return items

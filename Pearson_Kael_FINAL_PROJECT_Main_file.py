@@ -65,8 +65,20 @@ def main():
                     break
 
         elif "attack" in command:
-            enemy_attacked = world[player["location"]]["enemy"]
-            combat.initiate_combat(player, enemy_attacked, items)
+            room = player["location"]
+            
+            if "enemy" in world[room] :
+                enemy_attacked = world[room]["enemy"]
+                outcome = combat.initiate_combat(player, enemy_attacked, items)
+                if outcome == "Dead":
+                    print("Thank you for playing Kastonia!")
+                    break
+                else:
+                    world[player["location"]]["item"] = outcome
+                    movement.look(player,world)
+                    del world[player["location"]]["enemy"]
+            else:
+                print("There is nothing worthwhile to attack in this room")
         
         elif "look" in command:
             movement.look(player, world)
@@ -85,8 +97,8 @@ def main():
 
         # if its not a valid action the following message appears
         else:
-            print(f"I don't know how to {command}, maybe try taking something, checking something, or specifying a direction.")
-
+            print(f"I don't know how to {command}, maybe try taking something, checking something, attacking something or specifying a cardinal direction.")
+    
         # End elif statement
     # End while loop
 # End main funciton
