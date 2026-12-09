@@ -78,6 +78,11 @@ def create_world():
             "south": "cave",
             "climb": "top_mountain",
             "enemy": "gronk"
+        },
+
+        "top_mountain": {
+            "description": "You are standing on the top of a huge mountian",
+            "enemy": "dragon"
         }
 
     }

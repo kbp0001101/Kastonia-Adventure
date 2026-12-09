@@ -109,6 +109,14 @@ def main():
             break
         elif is_dead == "N" or is_dead == "n":
             movement.look(player, world)
+
+        if player["location"] == "top_mountian" and player["location"]["enemy"] != "dragon":
+            display.type_text("You beat the game!", 0.8)
+            display.type_text("Would you like to play again? Y/N")
+            play_again = input("> ")
+            if play_again == "N" or play_again == "n":
+                display.type_text("Thanks for playing!")
+                break
         # End elif statement
     # End while loop
 # End main funciton
