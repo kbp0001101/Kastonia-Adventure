@@ -29,7 +29,7 @@ def create_enemies():
         },
 
         "dragon": {
-            "damage": 12,
+            "damage": 18,
             "health": 100,
             "drop": "warhammer",
             "heal": 100

@@ -110,7 +110,7 @@ def main():
         elif is_dead == "N" or is_dead == "n":
             movement.look(player, world)
 
-        if player["location"] == "top_mountian" and player["location"]["enemy"] != "dragon":
+        if player["location"] == "top_mountian":
             display.type_text("You beat the game!", 0.8)
             display.type_text("Would you like to play again? Y/N")
             play_again = input("> ")
