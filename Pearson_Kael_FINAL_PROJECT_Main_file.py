@@ -89,7 +89,7 @@ def main():
             movement.look(player, world)
 
         elif "take" in command:
-            inventory.take_item(player, world)
+            inventory.take_item(player, world, items)
 
         elif "inventory" in command:
             inventory.show_inventory(player, items)

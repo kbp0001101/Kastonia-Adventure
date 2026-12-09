@@ -1,6 +1,6 @@
 import Pearson_Kael_FINAL_PROJECT_Type_file as display
 
-def take_item(player, world):
+def take_item(player, world, item_list):
 
     room = player["location"]
 
@@ -15,6 +15,8 @@ def take_item(player, world):
             del world[room]["item"]
 
             display.type_text(f"{item} added to inventory.")
+            display.type_text(f"It does {item_list[item]["damage"]} damage")
+
 
         else:
             display.type_text("Inventory full.")
