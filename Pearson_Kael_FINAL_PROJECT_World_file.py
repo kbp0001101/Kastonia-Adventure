@@ -51,16 +51,32 @@ def create_world():
 
         "mountian_path": {
             "description": "You are on a path leading up the mountian. Looking east up the trail, you think you can see a cave.",
-            "east": "first_cave",
+            "east": "alcove",
             "west": "bottom_mountian",
             "enemy": "monopod"
         },
 
-        "first_cave": {
-            "description": "Turns out it was not a cave, there is a small alcove here. Near the back you think you see something moving. "
+        "alcove": {
+            "description": "Turns out it was not a cave, there is a small alcove here. "
             "There's a sign that says, 'WATCH OUT \n There Are Monsters Ahead'",
             "west":"mountian_path",
-            "east":"second_cave",
+            "east":"cave",
+            "enemy": "gronk"
+        },
+
+        "cave": {
+            "description": "There is a big cave leading north into the maountian, the torches have been lit recently and are burning brightly.",
+            "west": "alcove",
+            "north": "cavern",
+            "enemy": "bats",
+            "item": "warhammer"
+        },
+
+        "cavern": {
+            "description": "You are standing in a huge cavern that is very light. You can cleary see a ladder on the"
+            "other side leading up.",
+            "south": "cave",
+            "climb": "top_mountain",
             "enemy": "gronk"
         }
 

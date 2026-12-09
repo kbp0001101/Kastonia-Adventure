@@ -92,7 +92,7 @@ def main():
             inventory.take_item(player, world)
 
         elif "inventory" in command:
-            inventory.show_inventory(player)
+            inventory.show_inventory(player, items)
 
         elif "check" in command:
             movement.check_room(player, world, inventory)

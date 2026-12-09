@@ -4,7 +4,7 @@ def create_enemies():
             "damage": 5,
             "health": 15,
             "drop": "rusty knife",
-            "heal": "2"
+            "heal": "3"
         },
 
         "gronk": {
@@ -18,7 +18,14 @@ def create_enemies():
             "damage": 8,
             "health": 25,
             "drop": "rusty sword",
-            "heal": 5
-        }
+            "heal": 8
+        },
+
+        "bats": {
+            "damage": 3,
+            "health": 5,
+            "drop": "stick",
+            "heal": 1
+        },
     }
     return enemies

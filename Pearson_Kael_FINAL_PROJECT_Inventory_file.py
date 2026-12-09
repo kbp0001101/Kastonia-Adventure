@@ -23,7 +23,7 @@ def take_item(player, world):
         display.type_text("There is nothing here to take.")
 
 
-def show_inventory(player):
+def show_inventory(player, item_list):
 
     if len(player["inventory"]) == 0:
         display.type_text("Your inventory is empty.")
@@ -32,7 +32,7 @@ def show_inventory(player):
         display.type_text("Inventory:")
 
         for item in player["inventory"]:
-            display.type_text("-", item)
+            display.type_text(f"- {item}, damage: {item_list[item]["damage"]}")
 
 def take_gold(player, world):
 
