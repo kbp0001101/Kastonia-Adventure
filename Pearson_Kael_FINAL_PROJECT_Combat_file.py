@@ -9,10 +9,10 @@ def initiate_combat(player, world_enemy, item):
     enemy_data = enemies.create_enemies()
     target_enemy = enemy_data[enemy_name]
 
-    player_hp = int(player["health"])
     enemy_hp = target_enemy["health"]
     loot = target_enemy["drop"]
-    to_heal = target_enemy["heal"]
+    to_heal_str = target_enemy["heal"]
+    to_heal = int(to_heal_str)
 
     display.type_text("\n".join(player["inventory"]))
     
@@ -39,6 +39,10 @@ def initiate_combat(player, world_enemy, item):
         if enemy_hp <= 0:
             display.type_text(f"You defeated the {enemy_name}!")
             display.type_text(f"The {enemy_name} dropped {loot}!")
+            if player["health"] != 100:
+                player["health"] = min(player["health"] + to_heal, 100)
+                display.type_text(f"You healed {to_heal} health!")
+                display.type_text(f"You have {player["health"]} health now")
             return loot
 
         direction_choices = ["right", "left", "up", "down"]
@@ -57,14 +61,12 @@ def initiate_combat(player, world_enemy, item):
             display.type_text(f"You dodged the {enemy_name}'s attack!\n")
         else:
             display.type_text(f"You got hit by the {enemy_name} for {enemy_dmg} damage!\n")
-            player_hp = max(0, player_hp - enemy_dmg)
-            display.type_text(f"You now have {player_hp} health.\n")
+            player["health"] = max(0, player["health"] - enemy_dmg)
+            display.type_text(f"You now have {player["health"]} health.\n")
 
-        if player_hp <= 0:
+        if player["health"] <= 0:
             display.type_text("You Died", 0.2)
             answer = "Dead"
             return answer
-        
-        if player_hp != 100:
-            player_hp = min(player_hp + to_heal, 100)
-            display.type_text(f"You healed {to_heal} health!")
+
+

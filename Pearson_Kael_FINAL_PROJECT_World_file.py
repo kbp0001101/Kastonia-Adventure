@@ -61,8 +61,7 @@ def create_world():
             "There's a sign that says, 'WATCH OUT \n There Are Monsters Ahead'",
             "west":"mountian_path",
             "east":"second_cave",
-            "enemy": "gronk",
-            "heal": 50
+            "enemy": "gronk"
         }
 
     }
